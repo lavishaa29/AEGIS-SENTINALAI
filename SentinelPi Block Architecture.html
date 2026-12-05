@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SentinelPi Block Architecture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#0a1a3a;--grid:#12295a;--panel:#0d2250;--line:#4fc3e8;--ink:#dbe8ff;--mute:#8fa8d6;--amber:#ffb84d;--green:#6ee7a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e8f0fc;--grid:#c9d9f2;--panel:#f6f9ff;--line:#1c6fa8;--ink:#0c2250;--mute:#43598a;--amber:#a85f00;--green:#0f7a46}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'IBM Plex Sans',system-ui,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+h1{font:600 24px/1.25 'IBM Plex Mono',monospace;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.wrap{overflow-x:auto;border:1.5px solid var(--line);background:var(--panel)}
+svg{display:block;width:100%;min-width:640px;height:auto}
+.blk{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.pi{fill:var(--panel);stroke:var(--amber);stroke-width:2.5}
+.in{fill:none;stroke:var(--mute);stroke-width:1}
+.t{fill:var(--ink);font:600 15px 'IBM Plex Mono',monospace;text-anchor:middle}
+.s{fill:var(--mute);font:12px 'IBM Plex Sans',sans-serif;text-anchor:middle}
+.a{fill:var(--amber);font:600 11.5px 'IBM Plex Mono',monospace;text-anchor:middle}
+.w{stroke:var(--amber);stroke-width:2.2;fill:none}
+.g{stroke:var(--green)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:18px}
+.legend div{border-left:3px solid var(--line);padding:2px 10px;font-size:13.5px}
+.legend b{display:block;font:600 13px 'IBM Plex Mono',monospace}
+.plain{margin-top:18px;border:1.5px dashed var(--line);background:var(--panel);padding:12px 16px}
+.plain strong{color:var(--amber)}
+</style>
+</head>
+<body>
+<main>
+<h1>SentinelPi: Block Architecture</h1>
+<p class="sub">Sensors and PCs send data to the Raspberry Pi, the Pi decides and fixes, and the results show on the LCD and web dashboard.</p>
+<div class="wrap">
+<svg viewBox="0 0 920 480" role="img" aria-label="SentinelPi block architecture: monitored PCs and DHT22 feed the Raspberry Pi, which sends commands back to the PCs and outputs to a web dashboard and an LCD.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9z" fill="#ffb84d"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9z" fill="#6ee7a8"/></marker>
+</defs>
+
+<rect class="blk" x="30" y="170" width="200" height="140"/>
+<text class="t" x="130" y="215">Monitored PCs</text>
+<text class="s" x="130" y="238">Windows / Linux</text>
+<text class="s" x="130" y="258">Agent: CPU, RAM, disk,</text>
+<text class="s" x="130" y="276">processes</text>
+
+<rect class="pi" x="340" y="110" width="250" height="260"/>
+<text class="t" x="465" y="142">Raspberry Pi 4B</text>
+<text class="s" x="465" y="160">Edge controller</text>
+<rect class="in" x="360" y="178" width="210" height="48"/>
+<text class="t" x="465" y="207" style="font-size:13px">1. Predict (ML)</text>
+<rect class="in" x="360" y="236" width="210" height="48"/>
+<text class="t" x="465" y="265" style="font-size:13px">2. Self-heal</text>
+<rect class="in" x="360" y="294" width="210" height="48"/>
+<text class="t" x="465" y="323" style="font-size:13px">3. Audit log (SHA-256)</text>
+
+<rect class="blk" x="340" y="420" width="250" height="50"/>
+<text class="t" x="465" y="450">DHT22 Sensor</text>
+
+<rect class="blk" x="700" y="90" width="190" height="90"/>
+<text class="t" x="795" y="128">Web Dashboard</text>
+<text class="s" x="795" y="150">Laptop / phone on LAN</text>
+
+<rect class="blk" x="700" y="300" width="190" height="90"/>
+<text class="t" x="795" y="338">16×2 LCD</text>
+<text class="s" x="795" y="360">Shows status on the Pi</text>
+
+<line class="w" x1="230" y1="215" x2="338" y2="215" marker-end="url(#ar)"/>
+<text class="a" x="284" y="203">Telemetry</text>
+<line class="w g" x1="338" y1="265" x2="232" y2="265" marker-end="url(#ag)"/>
+<text class="a" x="284" y="290" style="fill:var(--green)">Heal command</text>
+<line class="w" x1="465" y1="420" x2="465" y2="372" marker-end="url(#ar)"/>
+<text class="a" x="530" y="400">GPIO27</text>
+<line class="w" x1="590" y1="190" x2="698" y2="140" marker-end="url(#ar)"/>
+<text class="a" x="650" y="196">HTTP 5000</text>
+<line class="w" x1="590" y1="290" x2="698" y2="335" marker-end="url(#ar)"/>
+<text class="a" x="650" y="326">I2C 0x27</text>
+</svg>
+</div>
+
+<div class="legend">
+<div><b>PCs</b>Send live health data every 100 ms.</div>
+<div><b>DHT22</b>Adds room temperature and humidity.</div>
+<div><b>Pi</b>Predicts risk, fixes the problem, logs it.</div>
+<div><b>Dashboard + LCD</b>Show what is happening.</div>
+</div>
+
+<div class="plain"><strong>In simple words:</strong> PCs are the patients, the DHT22 is the room thermometer, the Pi is the doctor who spots trouble early and gives the approved medicine, and the dashboard and LCD are the monitor screens.</div>
+</main>
+</body>
+</html>

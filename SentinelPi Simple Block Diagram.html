@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SentinelPi Simple Block Diagram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#0a1a3a;--grid:#12295a;--panel:#0d2250;--line:#4fc3e8;--ink:#dbe8ff;--mute:#9db4de;--amber:#ffb84d;--green:#6ee7a8;--violet:#b5a4ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e8f0fc;--grid:#c9d9f2;--panel:#f6f9ff;--line:#1c6fa8;--ink:#0c2250;--mute:#3d5286;--amber:#a85f00;--green:#0f7a46;--violet:#5b3fc4}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'IBM Plex Sans',system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+main{max-width:1360px;margin:0 auto;padding:26px 16px 44px}
+h1{font:600 24px/1.25 'IBM Plex Mono',monospace;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:90ch}
+.wrap{overflow-x:auto;border:1.5px solid var(--line);background:var(--panel)}
+svg{display:block;width:100%;min-width:1000px;height:auto}
+.ct{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
+.c{fill:var(--line);font:600 13px 'IBM Plex Mono',monospace}
+.blk{fill:var(--panel);stroke:var(--line);stroke-width:1.6}
+.dim{stroke:var(--mute);stroke-dasharray:4 3}
+.ok{stroke:var(--green)}.ml{stroke:var(--violet)}
+.cl{fill:none;stroke:var(--amber);stroke-width:1.8}
+.t{fill:var(--ink);font:600 13px 'IBM Plex Mono',monospace;text-anchor:middle}
+.s{fill:var(--mute);font:12px 'IBM Plex Sans',sans-serif;text-anchor:middle}
+.a{fill:var(--amber);font:600 11px 'IBM Plex Mono',monospace;text-anchor:middle}
+.a.g{fill:var(--green)}
+.w{stroke:var(--amber);stroke-width:2.2;fill:none}.w.g{stroke:var(--green)}.w.d{stroke-dasharray:6 4}.w.s{stroke-width:1.8}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border:1.6px solid var(--line);vertical-align:-2px;margin-right:6px}
+.plain{border:1.5px dashed var(--line);background:var(--panel);padding:12px 16px}.plain strong{color:var(--amber)}
+svg{min-width:760px}</style></head><body><main>
+<h1>Self-Healing Monitor: Simple Block Diagram</h1>
+<p class="sub">The agent reports health, the Pi predicts and fixes, and the dashboard shows everything.</p>
+<div class="wrap"><svg viewBox="0 0 1000 500" role="img" aria-label="Simple block diagram: monitored PC with collector, process monitor and action executor; Raspberry Pi with poller, risk engine, self-healing engine and audit log; sensors and web dashboard.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9z" fill="#ffb84d"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9z" fill="#6ee7a8"/></marker></defs>
+<rect class="ct" x="10" y="36" width="270" height="320"/><text class="c" x="22" y="58">Monitored PC (agent.py)</text>
+<rect class="blk" x="20" y="70" width="250" height="70"/><text class="t" x="145.0" y="100">Metrics Collector</text><text class="s" x="145.0" y="122">CPU, RAM, disk, network</text>
+<rect class="blk" x="20" y="160" width="250" height="70"/><text class="t" x="145.0" y="190">Process Monitor</text><text class="s" x="145.0" y="212">Every process + alerts</text>
+<rect class="blk ok" x="20" y="250" width="250" height="70"/><text class="t" x="145.0" y="280">Action Executor</text><text class="s" x="145.0" y="302">Safe kill, throttle, restart</text>
+<rect class="ct" x="340" y="36" width="320" height="440"/><text class="c" x="352" y="58">Raspberry Pi (app.py)</text>
+<rect class="blk" x="350" y="70" width="300" height="70"/><text class="t" x="500.0" y="100">Poller</text><text class="s" x="500.0" y="122">Reads agents every 3 s</text>
+<rect class="blk ml" x="350" y="170" width="300" height="70"/><text class="t" x="500.0" y="200">Risk Engine</text><text class="s" x="500.0" y="222">ML model + manual rules</text>
+<rect class="blk ok" x="350" y="270" width="300" height="70"/><text class="t" x="500.0" y="300">Self-Healing Engine</text><text class="s" x="500.0" y="322">Suggest or auto fix, then verify</text>
+<rect class="blk" x="350" y="370" width="300" height="70"/><text class="t" x="500.0" y="400">Audit Log</text><text class="s" x="500.0" y="422">Tamper-proof SHA-256 chain</text>
+<path class="w s" d="M500 140 L500 170" marker-end="url(#ar)"/>
+<path class="w s" d="M500 240 L500 270" marker-end="url(#ar)"/>
+<path class="w s" d="M500 340 L500 370" marker-end="url(#ar)"/>
+<rect class="ct" x="720" y="36" width="270" height="320"/><text class="c" x="732" y="58">Your devices</text>
+<rect class="blk dim" x="730" y="70" width="250" height="70"/><text class="t" x="855.0" y="100">Pi Sensors (later)</text><text class="s" x="855.0" y="122">DHT22 temperature, humidity</text>
+<rect class="blk" x="730" y="170" width="250" height="70"/><text class="t" x="855.0" y="200">Web Dashboard</text><text class="s" x="855.0" y="222">Live charts, alerts, approve fixes</text>
+<path class="w" d="M272 105 L348 105" marker-end="url(#ar)"/>
+<text class="a" x="310" y="95">metrics</text>
+<path class="w g" d="M348 295 L272 295" marker-end="url(#ag)"/>
+<text class="a g" x="310" y="285">heal command</text>
+<path class="w" d="M728 105 L652 105" marker-end="url(#ar)"/>
+<text class="a" x="690" y="95">sensor data</text>
+<path class="w" d="M652 205 L728 205" marker-end="url(#ar)"/>
+<text class="a" x="690" y="195">risk, alerts</text></svg></div>
+<div class="plain"><strong>In simple words:</strong> the PC is the patient, the Pi is the doctor who spots trouble early and gives approved medicine, and the dashboard is the monitor screen.</div>
+</main></body></html>
